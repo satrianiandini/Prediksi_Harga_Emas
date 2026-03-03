@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Sistem Prediksi Harga Emas</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        /* DASHBOARD PREMIUM CSS */
+        :root {
+            --primary-gold: #f2b705;
+            --dark-bg: #111827;
+            --light-bg: #f9fafb;
+            --white: #ffffff;
+            --text-muted: #6b7280;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+        }
+
+        .dashboard-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Realtime Card */
+        .realtime-box {
+            background: var(--white);
+            border-top: 4px solid var(--primary-gold);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .realtime-price {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--dark-bg);
+            margin: 10px 0;
+        }
+
+        /* Predict Section */
+        .predict-section {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .calendar-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        input[type="date"] {
+            padding: 12px 15px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input[type="date"]:focus {
+            border-color: var(--primary-gold);
+        }
+
+        .btn-predict {
+            background: var(--primary-gold);
+            color: var(--dark-bg);
+            padding: 13px 25px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-predict:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(242, 183, 5, 0.4);
+        }
+
+        /* Table Styling */
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .history-table th {
+            background: #f3f4f6;
+            padding: 15px;
+            text-align: left;
+            color: var(--text-muted);
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        .history-table td {
+            padding: 15px;
+            border-bottom: 1px solid #f3f4f6;
+            font-size: 15px;
+        }
+
+        /* Chart Canvas */
+        #predictionChart {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            margin: 30px 0;
+        }
+
+        .detail-btn {
+            color: var(--primary-gold);
+            cursor: pointer;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="navbar-left">
+        <img src="{{ url_for('static', filename='LogoUBM.png') }}" class="logo" alt="UBM">
+        <h3 style="margin: 0; font-size: 18px;">Sistem Prediksi Emas Hybrid</h3>
+    </div>
+    <div class="navbar-right">
+        <a href="{{ url_for('index') }}">Beranda</a>
+        <a href="{{ url_for('logout') }}" style="color: #ef4444; font-weight: bold; margin-left: 20px;">Logout</a>
+    </div>
+</header>
+
+<main class="dashboard-container">
+
+    <section class="realtime-box">
+        <span style="color: var(--text-muted); font-weight: 500;">HARGA EMAS SAAT INI (XAU/IDR)</span>
+        <div class="realtime-price" id="goldPrice">Loading...</div>
+        <div id="goldTime" style="font-size: 13px; color: var(--text-muted);">Menghubungkan ke Yahoo Finance...</div>
+    </section>
+
+    <section class="predict-section">
+        <h2 style="margin-top: 0;">Buat Prediksi Baru</h2>
+        <p style="color: var(--text-muted);">Data terakhir tersedia: <strong>{{ last_date.strftime('%d-%m-%Y') }}</strong></p>
+
+        <form method="POST">
+            <div class="calendar-wrapper">
+                <div>
+                    <label style="display: block; font-size: 14px; margin-bottom: 5px;">Pilih Tanggal Target:</label>
+                    <input type="date" name="target_date" id="target_date" required>
+                </div>
+                <input type="hidden" name="days" id="days_count">
+                
+                <div style="padding-top: 22px;">
+                    <button type="submit" class="btn-predict">Analisis & Prediksi</button>
+                </div>
+            </div>
+        </form>
+
+        {% if predicted %}
+        <div style="margin-top: 40px; border-top: 1px solid #eee; padding-top: 20px;">
+            <h3><span style="color: var(--primary-gold);">●</span> Hasil Prediksi</h3>
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>Tanggal</th>
+                        <th>Estimasi Harga</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in range(predicted|length) %}
+                    <tr>
+                        <td><strong>{{ predicted_dates[i] }}</strong></td>
+                        <td style="color: #10b981; font-weight: bold;">Rp {{ "{:,.0f}".format(predicted[i]) }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+    </section>
+
+    {% if predicted and predicted|length > 1 %}
+    <canvas id="predictionChart"></canvas>
+    <div id="chart-data" data-labels='{{ predicted_dates | tojson }}' data-values='{{ predicted | tojson }}'></div>
+    {% endif %}
+
+    <section class="predict-section">
+        <h2 style="margin-bottom: 20px;">Riwayat Analisis</h2>
+        <table class="history-table">
+            <thead>
+                <tr>
+                    <th>Waktu Input</th>
+                    <th>Durasi</th>
+                    <th>Rentang Harga Prediksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in history %}
+                <tr>
+                    <td style="color: var(--text-muted);">{{ item.date_predicted.strftime('%d/%m/%y | %H:%M') }}</td>
+                    <td><span style="background: #eff6ff; color: #3b82f6; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold;">{{ item.days }} HARI</span></td>
+                    <td>
+                        {% if item.pred_values|length == 1 %}
+                            <strong>Rp {{ "{:,.0f}".format(item.pred_values[0]) }}</strong>
+                        {% else %}
+                            <div style="font-size: 14px;">
+                                <strong>Rp {{ "{:,.0f}".format(item.pred_values[0]) }}</strong> → <strong>Rp {{ "{:,.0f}".format(item.pred_values[-1]) }}</strong>
+                                <details>
+                                    <summary class="detail-btn">Detail Harian</summary>
+                                    <div style="background: #f9fafb; padding: 10px; margin-top: 5px; border-radius: 5px;">
+                                        {% for i in range(item.pred_values|length) %}
+                                        <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 3px;">
+                                            <span>{{ item.pred_dates[i] }}</span>
+                                            <span>Rp {{ "{:,.0f}".format(item.pred_values[i]) }}</span>
+                                        </div>
+                                        {% endfor %}
+                                    </div>
+                                </details>
+                            </div>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+</main>
+
+<footer class="footer" style="padding: 40px 0;">
+    <p>© 2025 Sistem Prediksi Harga Emas Hybrid | Universitas Bunda Mulia</p>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const dateInput = document.getElementById('target_date');
+    const daysHidden = document.getElementById('days_count');
+    
+    // Set minimal besok, maksimal 30 hari ke depan
+    const today = new Date();
+    const tomorrow = new Date(today);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    
+    const maxDate = new Date(today);
+    maxDate.setDate(maxDate.getDate() + 30);
+
+    dateInput.setAttribute('min', tomorrow.toISOString().split('T')[0]);
+    dateInput.setAttribute('max', maxDate.toISOString().split('T')[0]);
+    dateInput.value = tomorrow.toISOString().split('T')[0];
+
+    // Hitung selisih hari untuk backend
+    function updateDays() {
+        const selectedDate = new Date(dateInput.value);
+        const timeDiff = selectedDate.getTime() - today.getTime();
+        const diffDays = Math.ceil(timeDiff / (1000 * 3600 * 24));
+        daysHidden.value = diffDays;
+    }
+
+    dateInput.addEventListener('change', updateDays);
+    updateDays(); // Set awal
+});
+</script>
+
+{% if predicted and predicted|length > 1 %}
+<script>
+    const chartDiv = document.getElementById("chart-data");
+    const ctx = document.getElementById("predictionChart").getContext("2d");
+    new Chart(ctx, {
+        type: "line",
+        data: {
+            labels: JSON.parse(chartDiv.dataset.labels),
+            datasets: [{
+                label: "Tren Prediksi (IDR)",
+                data: JSON.parse(chartDiv.dataset.values),
+                borderColor: "#f2b705",
+                backgroundColor: "rgba(242, 183, 5, 0.1)",
+                fill: true,
+                tension: 0.4,
+                borderWidth: 4
+            }]
+        },
+        options: { responsive: true, plugins: { legend: { display: false } } }
+    });
+</script>
+{% endif %}
+
+<script>
+async function loadGoldRealtime() {
+    try {
+        const res = await fetch("/api/gold/realtime");
+        const data = await res.json();
+        document.getElementById("goldPrice").innerText = "Rp " + Number(data.gold_idr).toLocaleString("id-ID");
+        document.getElementById("goldTime").innerText = "Update Terakhir: " + data.timestamp + " (Source: Yahoo Finance)";
+    } catch (err) {
+        document.getElementById("goldPrice").innerText = "Koneksi Terputus";
+    }
+}
+loadGoldRealtime();
+setInterval(loadGoldRealtime, 60000);
+</script>
+
+</body>
+</html>

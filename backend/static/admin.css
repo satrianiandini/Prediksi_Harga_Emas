@@ -1,0 +1,109 @@
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: #fafafa;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR  */
+.sidebar {
+    width: 260px;
+    background: #e0e0e0;
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    width: 130px;
+    margin: 0 auto 30px;
+    display: block;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar nav a {
+    padding: 18px 25px;
+    font-size: 18px;
+    color: #333;
+    text-decoration: none;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: #d1d1d1;
+    font-weight: bold;
+}
+
+.sidebar nav a.logout {
+    margin-top: auto;
+    background: #c0392b;
+    color: white;
+}
+
+/*  MAIN CONTENT  */
+.main-content {
+    flex-grow: 1;
+    padding: 30px 50px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header h1 {
+    margin: 0;
+}
+
+.admin-icon img {
+    width: 45px;
+}
+
+/* ================= STAT CARDS ================= */
+.stat-grid {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px #ddd;
+    text-align: center;
+}
+
+.stat-card h2 {
+    font-size: 48px;
+    margin: 0;
+}
+
+.stat-card.wide {
+    grid-column: span 1;
+}
+
+/* ================= CHART SECTION ================= */
+.section-title {
+    margin-top: 40px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.chart-section {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px #ddd;
+    margin-top: 10px;
+}

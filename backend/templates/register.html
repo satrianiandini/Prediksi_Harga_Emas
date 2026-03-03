@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Daftar Akun Anda</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="register-page">
+  <div class="register-card">
+    <h1>Daftar Akun Anda</h1>
+    
+    <form method="POST" action="{{ url_for('register') }}">
+
+      <label>Nama Lengkap</label>
+      
+      <input type="text" name="username" placeholder="Masukkan nama lengkap anda" required>
+
+      <label>Email</label>
+      <input type="email" name="email" placeholder="Masukkan alamat email anda" required>
+
+      <label>Password</label>
+      <input type="password" name="password" placeholder="Masukkan password anda" required>
+
+      <label>Ulangi Password</label>
+
+      <input type="password" name="confirm" placeholder="Ketik ulang password" required>
+
+      <div class="agreement">
+        Saya menyetujui <a href="#">Syarat & Ketentuan</a> serta <a href="#">Kebijakan Privasi</a>
+      </div>
+
+      <button type="submit" class="btn-register">Buat Akun</button>
+    </form>
+
+    <div class="login-link">
+      Sudah punya akun? <a href="{{ url_for('login') }}">Login di sini</a>
+    </div>
+  </div>
+</body>
+</html>

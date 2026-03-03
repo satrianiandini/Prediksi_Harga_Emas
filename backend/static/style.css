@@ -1,0 +1,726 @@
+/* === PREMIUM LANDING PAGE === */
+:root {
+  --primary: #f2b705;
+  --primary-hover: #d9a404;
+  --dark: #111827;
+  --dark-light: #1f2937;
+  --text-main: #1f2937;
+  --text-muted: #4b5563;
+  --bg-gradient: linear-gradient(135deg, #fffcf0 0%, #ffffff 100%);
+  --transition: all 0.3s ease;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #ffffff;
+  margin: 0;
+  padding: 0;
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+/* NAVBAR - Glassmorphism & Depth */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 80px;
+  background: var(--dark);
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+  height: 48px;
+  transition: var(--transition);
+}
+
+.logo:hover {
+  transform: scale(1.05);
+}
+
+.navbar-right a {
+  margin-left: 25px;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.navbar-right a:hover {
+  color: var(--primary);
+}
+/* --- Penyesuaian Teks di Samping Logo --- */
+.navbar-left {
+  display: flex;
+  align-items: center;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  border-left: 2px solid rgba(255, 255, 255, 0.2); /* Garis pemisah putih tipis */
+  padding-left: 15px;
+  margin-left: 5px;
+  line-height: 1.2;
+}
+
+.brand-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #f2b705; /* Warna emas agar senada dengan tombol */
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.brand-subtitle {
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.7); /* Putih agak pudar untuk kesan modern */
+  letter-spacing: 0.3px;
+}
+
+/* BUTTONS - Modern Depth & Hover Effects */
+.btn, .btn-large {
+  background: var(--primary);
+  color: #000;
+  border-radius: 8px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: var(--transition);
+  border: none;
+  cursor: pointer;
+  display: inline-block;
+  box-shadow: 0 4px 14px rgba(242, 183, 5, 0.3);
+}
+
+.btn {
+  padding: 10px 24px;
+}
+
+.btn-large {
+  padding: 10px 30px;
+  font-size: 18px;
+  margin-top: 25px;
+}
+
+.btn:hover, .btn-large:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(242, 183, 5, 0.4);
+}
+
+/* HERO SECTION - Typography & Spacing */
+.hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 60px;
+  
+  /* UBAH DI SINI */
+  padding: 5px 10%; /* Padding atas/bawah dikurangi dari 80px/100px menjadi 40px */
+  min-height: auto;   /* Ubah dari 70vh atau 60vh menjadi auto agar tidak memaksa ruang kosong */
+  margin-top: 0;      /* Pastikan tidak ada margin tambahan */
+  
+  background: var(--bg-gradient);
+}
+.hero-text h1 {
+  font-size: 56px;
+  line-height: 1.1;
+  color: var(--dark);
+  margin-bottom: 20px;
+  letter-spacing: -1px;
+}
+
+.hero-text p {
+  font-size: 20px;
+  color: var(--text-muted);
+  max-width: 600px;
+  margin-bottom: 30px;
+}
+
+/* INFO/FEATURES - Card Style */
+.info {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  padding: 80px;
+  background: #f9fafb;
+}
+
+/* --- Penyesuaian Ikon Info (Ukuran Sedang & Pas) --- */
+.info-item img {
+  /* Ukuran 120px biasanya menjadi 'sweet spot' untuk landing page premium */
+  height: 120px;       
+  width: auto;         
+  margin-bottom: 25px; /* Spacing sedikit diperlebar agar tidak sesak */
+  
+  /* Efek bayangan yang lebih lembut agar terlihat menyatu dengan background */
+  filter: drop-shadow(0 8px 12px rgba(0,0,0,0.08)); 
+  
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Efek saat card di-hover */
+.info-item:hover img {
+  transform: scale(1.08) translateY(-5px); /* Sedikit membesar dan naik ke atas */
+}
+
+/* Penataan Kontainer Card agar Presisi */
+.info-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start; /* Mulai dari atas agar sejajar jika teks berbeda panjang */
+  text-align: center;
+  padding: 40px 20px;
+  background: #ffffff;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+}
+
+/* Penyesuaian teks di bawah ikon agar lebih tegas */
+.info-item h3 {
+  font-size: 18px;
+  line-height: 1.4;
+  margin: 0;
+  color: #111827;
+}
+
+.info-item h3 strong {
+  color: #b8860b; /* Warna emas gelap untuk penekanan */
+  display: block;  /* Memastikan teks kuat berada di baris baru */
+  margin-top: 5px;
+}
+
+.flash-message {
+  background: #fff;
+  border-left: 5px solid #3b82f6;
+  color: #1e40af;
+  padding: 16px 25px;
+  border-radius: 8px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  font-weight: 500;
+}
+
+/* FOOTER */
+.footer {
+  background: var(--dark);
+  color: rgba(255, 255, 255, 0.6);
+  text-align: center;
+  padding: 40px 20px;
+  font-size: 14px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+
+/* === REGISTER & LOGIN PAGE (card di tengah) === */
+.register-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #f8f8f8;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Card putih */
+.register-card {
+  background-color: #fff;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  padding: 40px 50px;
+  width: 400px;
+  text-align: left;
+}
+
+/* Judul utama */
+.register-card h1 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 30px;
+  text-align: center;
+  color: #000;
+}
+
+/* Label input */
+.register-card label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #111;
+}
+
+/* Input field */
+.register-card input {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 16px;
+  border: 1.5px solid #ccc;
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.register-card input:focus {
+  border-color: #444;
+}
+
+/* Tombol */
+.btn-register {
+  background-color: #d9d9d9;
+  color: #000;
+  border: none;
+  border-radius: 10px;
+  padding: 12px;
+  width: 100%;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-register:hover {
+  background-color: #bbb;
+}
+
+/* Text kecil */
+.agreement {
+  font-size: 12px;
+  color: #555;
+  margin-top: -5px;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.agreement a {
+  color: #0047FF;
+  text-decoration: none;
+}
+
+.agreement a:hover {
+  text-decoration: underline;
+}
+
+/* Link ke halaman login/register */
+.login-link {
+  text-align: center;
+  font-size: 13px;
+  margin-top: 20px;
+}
+
+.login-link a {
+  color: #0047FF;
+  text-decoration: none;
+}
+
+.login-link a:hover {
+  text-decoration: underline;
+}
+/* === DASHBOARD PAGE === */
+.dashboard-page {
+  font-family: Arial, sans-serif;
+  background-color: #fff;
+  margin: 0;
+  padding: 0;
+  color: #000;
+}
+
+/* Container utama */
+.predict-container {
+  padding: 80px 120px;
+}
+
+/* Header prediksi */
+.predict-header h1 {
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+
+.predict-header p {
+  font-size: 15px;
+  color: #444;
+  margin-bottom: 25px;
+}
+
+.btn-predict {
+  background-color: #d9d9d9;
+  color: #000;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 30px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-predict:hover {
+  background-color: #bbb;
+}
+
+/* Kotak hasil prediksi */
+.result-box {
+  background-color: #f8f8f8;
+  border: 1px solid #ddd;
+  border-radius: 15px;
+  padding: 25px;
+  margin-top: 30px;
+  width: 400px;
+}
+
+.result-box h2 {
+  margin-top: 0;
+  font-size: 20px;
+}
+
+.predicted-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: #222;
+  margin-top: 10px;
+}
+
+.placeholder {
+  color: #888;
+}
+
+/* Tabel riwayat */
+.history-box {
+  margin-top: 60px;
+}
+
+.history-box h2 {
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: center;
+}
+
+th {
+  background-color: #f5f5f5;
+  font-weight: 700;
+}
+
+.delete-btn {
+  text-decoration: none;
+  color: red;
+  font-size: 18px;
+}
+
+.delete-btn:hover {
+  opacity: 0.7;
+}
+/* === DASHBOARD PAGE === */
+/* DASHBOARD */
+.dashboard-container {
+    width: 85%;
+    margin: 50px auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.predict-section {
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+.predict-section h2 {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.predict-form {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.predict-form select {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1.5px solid #ccc;
+}
+
+.btn-predict {
+    padding: 10px 20px;
+    background: #e3e3e3;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-predict:hover {
+    background: #bdbdbd;
+}
+
+
+/* === FLASH MESSAGE (NOTIFICATION) === */
+.flash-container {
+  position: fixed;
+  top: 90px;
+  right: 30px;
+  z-index: 9999;
+}
+
+.flash-message {
+  background: #222;
+  color: #fff;
+  padding: 14px 22px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  animation: slideIn 0.4s ease, fadeOut 0.4s ease 3.5s forwards;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; transform: translateX(40px); }
+}
+
+/* === HERO ANIMATION === */
+.hero img {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0); }
+}
+
+
+/* =========================
+   FINAL COMPACT + COLOR (REGISTER/LOGIN)
+   PASTE AT VERY BOTTOM
+========================= */
+
+/* Page background premium */
+.register-page{
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 26px 16px;
+
+  /* Background senada landing page */
+  background:
+    radial-gradient(circle at 20% 15%, rgba(184,134,11,0.18), transparent 45%),
+    radial-gradient(circle at 80% 85%, rgba(184,134,11,0.12), transparent 50%),
+    linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
+
+  font-family: Arial, sans-serif;
+}
+
+
+/* ===== LIGHT THEME REGISTER/LOGIN (MATCH LANDING) ===== */
+
+/* Card */
+.register-card{
+  width: 330px;
+  padding: 22px 22px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 18px 45px rgba(0,0,0,0.12);
+}
+
+/* Title */
+.register-card h1{
+  font-size: 20px;
+  font-weight: 800;
+  color: #111827;
+  text-align: center;
+  margin: 0 0 14px 0;
+  letter-spacing: 0.3px;
+}
+
+/* Label */
+.register-card label{
+  display:block;
+  font-size: 11px;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+/* Input */
+.register-card input{
+  width:100%;
+  display:block;
+  box-sizing: border-box;
+
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  font-size: 13px;
+
+  background: #f8fafc;
+  color: #111827;
+  border: 1.5px solid rgba(0,0,0,0.14);
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.register-card input::placeholder{
+  color: rgba(100,116,139,0.9);
+}
+
+.register-card input:focus{
+  border-color: #b8860b; /* emas senada landing */
+  box-shadow: 0 0 0 3px rgba(184,134,11,0.18);
+  background: #ffffff;
+}
+
+/* Agreement */
+.agreement{
+  font-size: 11px;
+  color: #475569;
+  margin: 2px 0 12px 0;
+  text-align:center;
+  line-height: 1.35;
+}
+
+.agreement a{
+  color: #b8860b;
+  font-weight: 800;
+  text-decoration: none;
+}
+.agreement a:hover{ text-decoration: underline; }
+
+/* Button */
+.btn-register{
+  width:100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 900;
+  cursor:pointer;
+
+  color: #111827;
+  background: linear-gradient(135deg, #f5d061, #b8860b);
+  box-shadow: 0 14px 30px rgba(184,134,11,0.22);
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+
+.btn-register:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px rgba(184,134,11,0.28);
+  filter: brightness(1.02);
+}
+
+.btn-register:active{ transform: translateY(0); }
+
+/* Bottom link */
+.login-link{
+  text-align:center;
+  font-size: 12px;
+  margin-top: 12px;
+  color: #334155;
+}
+
+.login-link a{
+  color:#b8860b;
+  font-weight:900;
+  text-decoration:none;
+}
+.login-link a:hover{ text-decoration: underline; }
+
+/* Fix input melewati card (aman) */
+.register-card,
+.register-card * { box-sizing: border-box; }
+
+.detail-btn, .detail-close{
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  background: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.detail-btn:hover, .detail-close:hover{
+  background: #f7f7f7;
+}
+
+/* === RIWAYAT PREDIKSI UX === */
+
+.single-pred {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.multi-pred {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pred-summary {
+  font-weight: 700;
+}
+
+.detail-btn {
+  display: inline-block;
+  padding: 6px 12px;
+  background: #f2b705;
+  color: #111;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  width: fit-content;
+}
+
+.pred-detail summary {
+  list-style: none;
+}
+.pred-detail summary::-webkit-details-marker {
+  display: none;
+}
+
+.pred-list {
+  margin-top: 10px;
+  padding: 10px;
+  background: #fffbe6;
+  border-left: 4px solid #f2b705;
+  border-radius: 8px;
+}
+
+.pred-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  padding: 4px 0;
+  border-bottom: 1px dashed #ccc;
+}
+
+.pred-row:last-child {
+  border-bottom: none;
+}
+
+
